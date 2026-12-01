@@ -771,12 +771,57 @@ display:
           expose:
             operator_id: field_section_target_id_op
             label: Section
-            description: 'Choose a section or All for no section restriction.'
+            description: 'Choose a section or All to include all sections.'
             use_operator: false
             operator: field_section_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: field_section_target_id
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          vid: sections
+          type: select
+          hierarchy: false
+          limit: true
+          error_message: true
+        field_section_target_id_1:
+          id: field_section_target_id_1
+          table: node__field_section
+          field: field_section_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: 'not empty'
+          value: {  }
+          group: 1
+          exposed: false
+          expose:
+            operator_id: field_section_target_id_1_op
+            label: Section
+            description: ''
+            use_operator: false
+            operator: field_section_target_id_1_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_section_target_id_1
             required: false
             remember: false
             multiple: false
