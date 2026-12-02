@@ -357,11 +357,16 @@ figure {
 		margin-left: 1rem;
 
 		figcaption {
-			margin-left: 1.25;
+			margin-left: 1.25rem;
 		}
 	}
 	a:hover {
     	background: transparent;
+	}
+	@include media-breakpoint-down(phone) {
+		.media-embed-resized {
+			width: 100%!important;
+		}
 	}
 }
 
@@ -369,7 +374,7 @@ figcaption {
     font-size: .8rem;
     font-style: italic;
     line-height: 1.25;
-    margin: 0.3125rem 0.3125rem 0;
+    margin: 0.3125rem 0.3125rem 0 0;
 }
 
 p.buttonMarginFix {
