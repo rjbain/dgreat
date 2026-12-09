@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.page.field_display_title
     - field.field.node.page.field_migrate_final
+    - field.field.node.page.field_search_keywords
     - field.field.node.page.field_section
     - node.type.page
   module:
@@ -20,15 +21,16 @@ content:
   content_moderation_control:
     settings: {  }
     third_party_settings: {  }
-    weight: -20
+    weight: 0
     region: content
   field_display_title:
     type: string
     label: hidden
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
-    weight: 1
+    weight: 2
     region: content
   field_migrate_final:
     type: entity_reference_revisions_entity_view
@@ -37,14 +39,15 @@ content:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
   links:
     settings: {  }
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
 hidden:
+  field_search_keywords: true
   field_section: true
   langcode: true
   search_api_excerpt: true
