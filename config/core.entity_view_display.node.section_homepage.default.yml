@@ -6,6 +6,7 @@ dependencies:
     - field.field.node.section_homepage.field_display_title
     - field.field.node.section_homepage.field_image
     - field.field.node.section_homepage.field_migrate_final
+    - field.field.node.section_homepage.field_search_keywords
     - field.field.node.section_homepage.field_section
     - field.field.node.section_homepage.field_sub_title
     - node.type.section_homepage
@@ -21,15 +22,16 @@ content:
   content_moderation_control:
     settings: {  }
     third_party_settings: {  }
-    weight: -20
+    weight: 0
     region: content
   field_display_title:
     type: string
     label: hidden
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
   field_image:
     type: image_url
@@ -37,7 +39,7 @@ content:
     settings:
       image_style: ''
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   field_migrate_final:
     type: entity_reference_revisions_entity_view
@@ -46,7 +48,7 @@ content:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 1
+    weight: 2
     region: content
   field_section:
     type: entity_reference_label
@@ -54,21 +56,23 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 5
+    weight: 6
     region: content
   field_sub_title:
     type: string
     label: hidden
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
-    weight: 3
+    weight: 4
     region: content
   links:
     settings: {  }
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
 hidden:
+  field_search_keywords: true
   langcode: true
   search_api_excerpt: true

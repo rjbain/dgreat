@@ -10,7 +10,7 @@
 
 .note {
 	font-size: .85rem;
-	line-height: 1.17;
+	line-height: 1.5;
 	padding-top: .5rem;
 }
 
@@ -40,6 +40,7 @@
 	}
 }
 .paragraph__column,
+.custom-block2,
 .event-description,
 .node--type-announcement .field--type-text-with-summary,
 .quick-links-text-parent {
@@ -99,6 +100,7 @@
 	margin-bottom: 0.625rem;
 	height: auto;
 }
+
 .paragraph__column ol.carousel-indicators {
 	padding-left: 0;
 
@@ -294,6 +296,19 @@ img {
 		}
 	}
 }
+/* Shared Content from USFCA */
+.align-left {
+	img {
+		margin-right: 1.5625rem;	
+    	margin-bottom: 1rem;
+
+		@include media-breakpoint-down(phone) {
+			width:100%;
+		}
+	}
+}
+/*  */
+
 p img {
 	@include media-breakpoint-down(landscape_phone)  {
 		width: 100%!important;
@@ -333,11 +348,39 @@ p img {
 	}
 }
 
+.align-left {
+	margin-right: 1rem;
+
+	@include media-breakpoint-down(phone) {
+		margin-right: 0;
+	}
+
+	figcaption {
+		margin-left: 0;
+	}
+}
+.align-right {
+	margin-left: 1rem;
+
+	@include media-breakpoint-down(phone) {
+		margin-left: 0;
+	}
+}
+figure	a:hover {
+	background: transparent;
+}
+
+@include media-breakpoint-down(phone) {
+	.media-embed-resized {
+		width: 100%!important;
+	}
+}
+
 figcaption {
     font-size: .8rem;
     font-style: italic;
     line-height: 1.25;
-    margin: 0.3125rem 0.3125rem 0;
+    margin: 0.3125rem 0.3125rem 0 0;
 }
 
 p.buttonMarginFix {
