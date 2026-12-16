@@ -296,18 +296,6 @@ img {
 		}
 	}
 }
-/* Shared Content from USFCA */
-.align-left {
-	img {
-		margin-right: 1.5625rem;	
-    	margin-bottom: 1rem;
-
-		@include media-breakpoint-down(phone) {
-			width:100%;
-		}
-	}
-}
-/*  */
 
 p img {
 	@include media-breakpoint-down(landscape_phone)  {
@@ -349,7 +337,7 @@ p img {
 }
 
 .align-left {
-	margin-right: 1rem;
+	margin-right: 1.5625rem;
 
 	@include media-breakpoint-down(phone) {
 		margin-right: 0;
@@ -360,7 +348,7 @@ p img {
 	}
 }
 .align-right {
-	margin-left: 1rem;
+	margin-left: 1.5625rem;
 
 	@include media-breakpoint-down(phone) {
 		margin-left: 0;
@@ -381,6 +369,14 @@ figcaption {
     font-style: italic;
     line-height: 1.25;
     margin: 0.3125rem 0.3125rem 0 0;
+
+	a[href] {
+		font-weight: bold;
+	}
+
+	a:not([href]) {
+		font-weight: normal;
+	}
 }
 
 p.buttonMarginFix {
