@@ -52,12 +52,14 @@ $server = Server::load('solr_ai');
 if (!$server) {
   $data = $read('search_api.server.solr_ai');
   $data['name'] = 'MyUSF Pantheon Solr AI';
-  $data['backend_config']['connector'] = 'pantheon';
-  $data['backend_config']['connector_config'] = ['timeout' => 10, 'index_timeout' => 60, 'solr_version' => '9'];
-  $data['backend_config']['environment'] = 'pr-748';
   $server = Server::create($data);
-  $server->save();
 }
+$server->setBackendConfig(array_replace($server->getBackendConfig(), [
+  'connector' => 'pantheon',
+  'connector_config' => ['timeout' => 10, 'index_timeout' => 60, 'solr_version' => '9'],
+  'environment' => getenv('PANTHEON_ENVIRONMENT'),
+]));
+$server->save();
 $index_data = $read('search_api.index.solr_ai');
 $index = Index::load('solr_ai');
 if (!$index) {

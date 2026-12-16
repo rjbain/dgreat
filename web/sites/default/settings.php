@@ -208,6 +208,14 @@ if (getenv('LANDO_APP_NAME') === 'dgreataisolrcombined') {
   ];
 }
 elseif (getenv('PANTHEON_ENVIRONMENT')) {
+  // The exported AI server configuration uses the standard connector for
+  // Lando. Select Pantheon's connector for all Pantheon environments.
+  $config['search_api.server.solr_ai']['backend_config']['connector'] = 'pantheon';
+  $config['search_api.server.solr_ai']['backend_config']['connector_config'] = [
+    'timeout' => 10,
+    'index_timeout' => 60,
+    'solr_version' => '9',
+  ];
   $config['search_api.server.solr_ai']['backend_config']['environment'] = getenv('PANTHEON_ENVIRONMENT');
 }
 
