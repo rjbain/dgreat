@@ -13,6 +13,7 @@ dependencies:
     - field.field.node.favorite_link.field_weight
     - node.type.favorite_link
   module:
+    - content_moderation
     - link
     - path
     - scheduler
@@ -64,6 +65,12 @@ content:
     region: content
     settings:
       include_locked: true
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 100
+    region: content
+    settings: {  }
     third_party_settings: {  }
   path:
     type: path

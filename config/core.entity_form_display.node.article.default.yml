@@ -11,10 +11,11 @@ dependencies:
     - node.type.article
   module:
     - comment
+    - content_moderation
     - image
     - path
     - scheduler
-    - text
+    - text_with_summary
 _core:
   default_config_hash: N8YzXGJXPIvh1OPpjuLH_XDvPwWBpKnTx0GwAvgU0Rg
 id: node.article.default
@@ -68,6 +69,12 @@ content:
     region: content
     settings:
       include_locked: true
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 100
+    region: content
+    settings: {  }
     third_party_settings: {  }
   path:
     type: path

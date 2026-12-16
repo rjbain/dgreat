@@ -17,11 +17,13 @@ dependencies:
     - image.style.thumbnail
     - node.type.announcement
   module:
+    - content_moderation
     - datetime
     - image
     - path
     - scheduler
     - text
+    - text_with_summary
     - weight
 id: node.announcement.default
 targetEntityType: node
@@ -114,6 +116,12 @@ content:
     region: content
     settings:
       include_locked: true
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 100
+    region: content
+    settings: {  }
     third_party_settings: {  }
   path:
     type: path

@@ -28,10 +28,12 @@ dependencies:
     - field.field.node.faculty.field_summary
     - node.type.faculty
   module:
+    - content_moderation
     - link
     - path
     - scheduler
     - text
+    - text_with_summary
 id: node.faculty.default
 targetEntityType: node
 bundle: faculty
@@ -235,6 +237,12 @@ content:
     region: content
     settings:
       include_locked: true
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 100
+    region: content
+    settings: {  }
     third_party_settings: {  }
   path:
     type: path

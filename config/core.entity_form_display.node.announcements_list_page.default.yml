@@ -6,6 +6,7 @@ dependencies:
     - field.field.node.announcements_list_page.field_announcement_type
     - node.type.announcements_list_page
   module:
+    - content_moderation
     - path
     - scheduler
 id: node.announcements_list_page.default
@@ -31,6 +32,12 @@ content:
     region: content
     settings:
       include_locked: true
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 100
+    region: content
+    settings: {  }
     third_party_settings: {  }
   path:
     type: path

@@ -11,11 +11,12 @@ dependencies:
     - field.field.node.jobs_list.field_url
     - node.type.jobs_list
   module:
+    - content_moderation
     - datetime
     - link
     - path
     - scheduler
-    - text
+    - text_with_summary
 id: node.jobs_list.default
 targetEntityType: node
 bundle: jobs_list
@@ -73,6 +74,12 @@ content:
     region: content
     settings:
       include_locked: true
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 100
+    region: content
+    settings: {  }
     third_party_settings: {  }
   path:
     type: path

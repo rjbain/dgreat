@@ -3,13 +3,14 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.storage.media.field_media_document
     - field.storage.node.field_display_title
     - field.storage.node.field_migrate_final
     - field.storage.node.field_search_keywords
-    - field.storage.media.field_media_document
     - search_api.server.sitewide_search
   module:
     - dgreat_nodes
+    - file
     - media
     - node
     - search_api_solr
@@ -70,7 +71,7 @@ field_settings:
     datasource_id: 'entity:node'
     property_path: field_display_title
     type: text
-    boost: 12.0
+    boost: 0.0
     dependencies:
       config:
         - field.storage.node.field_display_title
@@ -79,7 +80,7 @@ field_settings:
     datasource_id: 'entity:node'
     property_path: field_migrate_final
     type: text
-    boost: 4.0
+    boost: 10.0
     dependencies:
       config:
         - field.storage.node.field_migrate_final
@@ -88,7 +89,7 @@ field_settings:
     datasource_id: 'entity:node'
     property_path: field_search_keywords
     type: text
-    boost: 10.0
+    boost: 21.0
     dependencies:
       config:
         - field.storage.node.field_search_keywords
@@ -103,17 +104,12 @@ field_settings:
         - field.storage.media.field_media_document
       module:
         - file
-        - media
   media_extracted_content:
     label: 'Document extracted content'
     datasource_id: 'entity:media'
     property_path: media_extracted_content
     type: text
     boost: 8.0
-    dependencies:
-      module:
-        - dgreat_nodes
-        - media
   media_name:
     label: Name
     datasource_id: 'entity:media'
@@ -136,7 +132,7 @@ field_settings:
     datasource_id: 'entity:node'
     property_path: title
     type: text
-    boost: 12.0
+    boost: 0.0
     dependencies:
       module:
         - node

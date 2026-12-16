@@ -16,11 +16,12 @@ dependencies:
     - image.style.thumbnail
     - node.type.community_post
   module:
+    - content_moderation
     - image
     - link
     - path
     - scheduler
-    - text
+    - text_with_summary
     - weight
 id: node.community_post.default
 targetEntityType: node
@@ -111,6 +112,12 @@ content:
     region: content
     settings:
       include_locked: true
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 100
+    region: content
+    settings: {  }
     third_party_settings: {  }
   path:
     type: path

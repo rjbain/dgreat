@@ -15,7 +15,20 @@ use Drupal\field\FieldStorageConfigInterface;
  * Implements hook_update_last_removed().
  */
 function group_update_last_removed() {
-  return 9210;
+  return 9212;
+}
+
+/**
+ * Implements hook_update_dependencies().
+ */
+function group_update_dependencies() {
+  // Drupal 11.5 introduced system_update_11501(), which calculates the entity
+  // definition change list. That breaks on fields that still reference the
+  // group_content entity type, so we need to convert those first.
+  $dependencies['system'][11501] = [
+    'group' => 10305,
+  ];
+  return $dependencies;
 }
 
 /**
@@ -157,13 +170,10 @@ function group_update_10300(&$sandbox) {
     $old_config->delete();
   }
 
-  // The bundle field map is only updated when using the update manager.
-  // See \Drupal\Core\Entity\EntityFieldManager::getFieldMap() for more info on
-  // how the key value collection is used for this purpose.
-  $bundle_field_map_store = \Drupal::keyValue('entity.definitions.bundle_field_map');
-  $bundle_field_map = $bundle_field_map_store->get('group_content');
-  $bundle_field_map_store->set('group_relationship', $bundle_field_map);
-  $bundle_field_map_store->delete('group_content');
+  // The bundle field map gets recalculated based on field definitions. So let's
+  // clear its cache now that we've updated the definitions. See
+  // \Drupal\Core\Entity\EntityFieldManager::getFieldMap() for more info.
+  \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
 
   // Update form and view modes for changed instances.
   foreach (['entity_form_display', 'entity_view_display'] as $display_key) {
@@ -207,7 +217,6 @@ function group_update_10300(&$sandbox) {
   $definition->set('id', 'group_relationship_type');
   $definition->set('config_prefix', 'relationship_type');
   $definition->set('bundle_of', 'group_content');
-  $definition = _group_sync_definition_handlers($definition, \Drupal::entityTypeManager()->getDefinition('group_relationship_type'));
   $last_installed_schema_repository->setLastInstalledDefinition($definition);
   $definition_update_manager->updateEntityType($definition);
 
@@ -215,31 +224,11 @@ function group_update_10300(&$sandbox) {
   $definition->set('id', 'group_relationship');
   $definition->set('bundle_entity_type', 'group_relationship_type');
   $definition->set('field_ui_base_route', 'entity.group_relationship_type.edit_form');
-  $definition = _group_sync_definition_handlers($definition, \Drupal::entityTypeManager()->getDefinition('group_relationship'));
   $last_installed_schema_repository->setLastInstalledDefinition($definition);
   $definition_update_manager->updateEntityType($definition);
 
   $last_installed_schema_repository->deleteLastInstalledDefinition('group_content');
   $last_installed_schema_repository->deleteLastInstalledDefinition('group_content_type');
-}
-
-/**
- * Copies the current entity class and handlers onto an updated definition.
- *
- * Legacy Group 2 definitions can still reference removed classes such as
- * GroupContent and GroupContentType. When Drupal 10 applies the renamed Group 3
- * definitions, those stale class references can crash the update pipeline.
- */
-function _group_sync_definition_handlers($updated_definition, $current_definition) {
-  $updated_definition->setClass($current_definition->getClass());
-
-  foreach ($current_definition->getHandlerClasses() as $handler_type => $handler_class) {
-    if (is_string($handler_class) && $handler_class !== '') {
-      $updated_definition->setHandlerClass($handler_type, $handler_class);
-    }
-  }
-
-  return $updated_definition;
 }
 
 /**
@@ -362,4 +351,21 @@ function group_update_10305(&$sandbox) {
   assert($field_storage_definition instanceof BaseFieldDefinition);
   $field_storage_definition->setSetting('target_type', 'group_relationship_type');
   $definition_update_manager->updateFieldStorageDefinition($field_storage_definition);
+}
+
+/**
+ * Updates group_members view argument to use 'group_id' plugin.
+ */
+function group_update_10306() {
+  if (\Drupal::moduleHandler()->moduleExists('views')) {
+    $view = \Drupal::configFactory()->getEditable('views.view.group_members');
+    if (!$view->isNew()) {
+      // Only update if the view was still using the original plugin ID.
+      $config_key = 'display.default.display_options.arguments.gid.plugin_id';
+      if ($view->get($config_key) === 'numeric') {
+        $view->set($config_key, 'group_id');
+        $view->save();
+      }
+    }
+  }
 }

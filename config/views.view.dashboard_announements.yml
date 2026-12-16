@@ -1136,7 +1136,7 @@ display:
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: numeric
+          plugin_id: entity_target_id
           default_action: ignore
           exception:
             value: all
@@ -1167,6 +1167,7 @@ display:
             multiple: 0
           break_phrase: false
           not: false
+          target_entity_type_id: taxonomy_term
       defaults:
         fields: false
         arguments: false
@@ -1509,6 +1510,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''
@@ -1586,7 +1589,6 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url.query_args
-        - user
         - 'user.node_grants:view'
       tags:
         - 'config:field.storage.node.field_announcement_teaser'

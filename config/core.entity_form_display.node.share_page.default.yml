@@ -10,10 +10,11 @@ dependencies:
     - field.field.node.share_page.field_guid_gen
     - node.type.share_page
   module:
+    - content_moderation
     - paragraphs
     - path
     - scheduler
-    - text
+    - text_with_summary
 id: node.share_page.default
 targetEntityType: node
 bundle: share_page
@@ -69,6 +70,12 @@ content:
     region: content
     settings:
       include_locked: true
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 100
+    region: content
+    settings: {  }
     third_party_settings: {  }
   path:
     type: path
