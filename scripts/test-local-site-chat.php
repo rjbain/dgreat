@@ -1,6 +1,6 @@
 <?php
 
-if (getenv('LANDO_APP_NAME') !== 'dgreataisolr') {
+if (getenv('LANDO_APP_NAME') !== 'dgreataisolrcombined') {
   throw new RuntimeException('Local test only.');
 }
 $account = \Drupal\user\Entity\User::load(1);

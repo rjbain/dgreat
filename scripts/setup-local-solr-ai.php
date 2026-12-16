@@ -12,8 +12,8 @@ use Drupal\search_api\Entity\Index;
 use Drupal\search_api\Entity\Server;
 use Drupal\views\Entity\View;
 
-if (getenv('LANDO_APP_NAME') !== 'dgreataisolr') {
-  throw new RuntimeException('This script may only run in dgreataisolr.');
+if (getenv('LANDO_APP_NAME') !== 'dgreataisolrcombined') {
+  throw new RuntimeException('This script may only run in dgreataisolrcombined.');
 }
 if (!is_readable('/app/.local/openai.key')) {
   throw new RuntimeException('Create the local OpenAI key file before setup.');

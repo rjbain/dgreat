@@ -1,15 +1,17 @@
 # MyUSF Solr semantic-search experiment
 
-This checkout is separate from `../myusf-ai`. Its Lando application is
-`dgreataisolr`, with its own MariaDB 10.6 database, Redis, and Solr 9.9 core.
-The starting database is the latest downloaded backup of `dgreat.live`, dated
-2026-11-17 16:00 UTC. Existing local public files were copied from `../myusf-ai`;
-this is not a complete new download of Pantheon's files mount.
+This checkout is separate from `../myusf-ai-solr`. Its Lando application is
+`dgreataisolrcombined`, with its own MariaDB 10.6 database, Redis, and Solr 9.9 core.
+Its database is a copy of the local database in `../myusf-ai-solr`, originally
+seeded from the `dgreat.live` backup dated 2026-11-17 16:00 UTC. Local public
+files were copied from that checkout; this is not a complete new download of
+Pantheon's files mount. The Solr core is new, so indexed documents must be
+recreated locally.
 
 ## Open the site
 
-- Site: https://dgreataisolr.lndo.site
-- Semantic search: https://dgreataisolr.lndo.site/ai-search
+- Site: https://dgreataisolrcombined.lndo.site
+- Semantic search: https://dgreataisolrcombined.lndo.site/ai-search
 - Index: `/admin/config/search/search-api/index/solr_ai`
 - Server: `/admin/config/search/search-api/server/solr_ai`
 
@@ -57,11 +59,10 @@ needs an appropriate runtime secret and key-provider configuration of its own.
 
 ## Index more content
 
-The initial run processed 25 of 6032 tracked items. Solr contains 11 searchable
-documents with 1536-dimensional vectors; unpublished items are excluded by the
-Entity status processor. The query "How can I practice speaking Spanish?"
-returned relevant results through `/ai-search` with HTTP 200, linked titles,
-and excerpts no longer than 300 characters. Solr logs confirmed a KNN query.
+This checkout starts with no indexed AI documents in its fresh Solr core.
+Embedding indexing makes real OpenAI requests and consumes API tokens. Start
+with a small batch and check the index status before continuing. Unpublished
+items are excluded by the Entity status processor.
 
 To continue in bounded batches:
 
@@ -108,7 +109,7 @@ secret. Each environment supplies its own Key named `openai`, selected at
 
 The custom `myusf_site_chat` module connects the Drupal AI Chatbot interface directly to the existing `solr_ai` Search API index. It does not require the deprecated bundled AI Search module or a separate vector database.
 
-After enabling it with `lando drush en myusf_site_chat -y`, run `lando drush php:script scripts/setup-local-site-chat.php`. This setup script is restricted to the `dgreataisolr` Lando app and grants signed-in users the two chat permissions. Visit `/ask-myusf` while signed in. Anonymous access is disabled by default. No Multidev configuration is changed by this setup.
+After enabling it with `lando drush en myusf_site_chat -y`, run `lando drush php:script scripts/setup-local-site-chat.php`. This setup script is restricted to the `dgreataisolrcombined` Lando app and grants signed-in users the two chat permissions. Visit `/ask-myusf` while signed in. Anonymous access is disabled by default. No Multidev configuration is changed by this setup.
 
 The connector retrieves up to five published pages, checks the current user's node access, and sends the question and relevant excerpts to OpenAI using the existing `openai` key and `gpt-4o-mini`. It accepts only structured answers that claim support and cite retrieved source IDs; citation links are built by Drupal. It declines when evidence is insufficient. These safeguards reduce unsupported answers but do not guarantee factual accuracy. The interface includes a disclosure about sending questions and excerpts to OpenAI.
 
@@ -131,7 +132,7 @@ AI restoration runs as scoped EXIT cleanup after PR database initialization, inc
 
 The authoritative AI search configuration is now in `config/`, which CircleCI imports. This includes the enabled AI modules in `core.extension`, AI/OpenAI settings, the Solr server and 1536-dimension field type, index fields/processors, AI search view, and signed-in chatbot permissions. `scripts/setup-pantheon-solr-ai.php` reads these same files; the old `dev_config/solr-ai` snapshot is retained only as a historical local snapshot.
 
-The shared server uses Pantheon's connector. `settings.php` selects the standard local connector only for `dgreataisolr` and sets the Solr environment per Pantheon environment. The OpenAI key entity is excluded from exports and preserved during import with `config_ignore` (`key.key.openai`); each environment supplies its own key. Do not commit `key.key.openai.yml` or `.local/` files. The PR restoration script remains a fallback and uploads the Solr schema.
+The shared server uses Pantheon's connector. `settings.php` selects the standard local connector only for `dgreataisolrcombined` and sets the Solr environment per Pantheon environment. The OpenAI key entity is excluded from exports and preserved during import with `config_ignore` (`key.key.openai`); each environment supplies its own key. Do not commit `key.key.openai.yml` or `.local/` files. The PR restoration script remains a fallback and uploads the Solr schema.
 
 Future local exports should update the AI files in `config/` while retaining the Pantheon connector in the exported server file. Review the diff to avoid exporting unrelated local settings or credentials. Once this branch is deployed, configuration imports keep the AI modules and search configuration enabled instead of uninstalling the experiment. These settings also enable AI on any environment that imports this branch's main configuration; there is no production deployment in this change.
 
@@ -139,9 +140,9 @@ Future local exports should update the AI files in `config/` while retaining the
 
 The local `/ask-myusf` chatbot shows a usage panel below each completed response (including refusals). It uses OpenAI-reported chat input/output/cached tokens, falling back to tokenizer estimates when unavailable, and estimates the one question-embedding call. Input includes source excerpts, instructions, prior user questions and the structured response schema; output includes the complete JSON response. Cost uses standard gpt-4o-mini and text-embedding-3-small rates checked November 23, 2026, including the cached-input discount. The panel includes total tokens, estimated request cost in USD and the projected cost per 1,000 similar requests. This excludes content indexing, hosting, taxes and unobserved retries. It stores no usage history or running totals.
 
-It defaults on only in the `dgreataisolr` Lando app. Set `$settings['myusf_site_chat_show_usage'] = FALSE;` in local settings to disable it, or TRUE in another environment to explicitly enable it there. The temporary display is implemented in `myusf_site_chat/src/Usage/RequestUsage.php` and appended by its chat processor. No API key is displayed.
+It defaults on only in the `dgreataisolrcombined` Lando app. Set `$settings['myusf_site_chat_show_usage'] = FALSE;` in local settings to disable it, or TRUE in another environment to explicitly enable it there. The temporary display is implemented in `myusf_site_chat/src/Usage/RequestUsage.php` and appended by its chat processor. No API key is displayed.
 
-The local `/ai-search` page also has a temporary search-only usage panel. It tokenizes the actual Search API query text, estimates one text-embedding-3-small request at $0.02 per million tokens, and shows USD per search and per 1,000 similar searches. It explicitly notes that cached results may avoid a new API call; blank searches show zero. It does not include content-indexing costs or generated-answer costs. The panel is hidden if the index switches to a different provider/model. Set `$settings['myusf_ai_search_show_usage'] = FALSE;` to disable it (default on only in `dgreataisolr`).
+The local `/ai-search` page also has a temporary search-only usage panel. It tokenizes the actual Search API query text, estimates one text-embedding-3-small request at $0.02 per million tokens, and shows USD per search and per 1,000 similar searches. It explicitly notes that cached results may avoid a new API call; blank searches show zero. It does not include content-indexing costs or generated-answer costs. The panel is hidden if the index switches to a different provider/model. Set `$settings['myusf_ai_search_show_usage'] = FALSE;` to disable it (default on only in `dgreataisolrcombined`).
 
 
 The temporary chatbot and search usage panels are also enabled explicitly for `dgreat.pr-748` in `settings.php` so deployment preserves their visibility without exporting local-only settings or secrets. Other Pantheon environments keep the default of no usage panel. AI server/index/view/module configuration remains in the shared `config/` import directory; the usage displays themselves are code changes.
