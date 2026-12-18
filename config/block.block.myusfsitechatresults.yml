@@ -1,0 +1,24 @@
+uuid: 7a1a3c3f-455f-45bf-9f13-204b77e1af06
+langcode: en
+status: true
+dependencies:
+  module:
+    - myusf_site_chat
+  theme:
+    - myusf
+id: myusfsitechatresults
+theme: myusf
+region: sidebar_second
+weight: 0
+provider: myusf_site_chat
+plugin: myusf_site_chat_block
+settings:
+  id: myusf_site_chat_block
+  label: 'Ask MyUSF'
+  label_display: visible
+  provider: myusf_site_chat
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /results

@@ -86,7 +86,10 @@ final class SiteChat extends ChatProcessorBase {
     ]);
     $provider = \Drupal::service('ai.provider')->createInstance('openai');
     $provider->setConfiguration(['temperature' => 0, 'max_tokens' => 700]);
-    $response = $provider->chat($input, 'gpt-4o-mini', ['myusf_site_chat']);
+    // DeepChat preserves thread_id for follow-up requests. Generate one for a
+    // new conversation so AI Logging can group this request with later turns.
+    $thread_id = $this->getThreadId() ?: \Drupal::service('uuid')->generate();
+    $response = $provider->chat($input, 'gpt-4o-mini', ['myusf_site_chat', 'myusf_site_chat_thread_' . $thread_id]);
     if ($this->usage) {
       $reported = $response->getTokenUsage();
       $this->usage->chatEstimated = $reported->input === NULL || $reported->output === NULL;

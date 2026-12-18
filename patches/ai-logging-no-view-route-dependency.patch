@@ -1,0 +1,27 @@
+diff --git a/ai_logging.links.task.yml b/ai_logging.links.task.yml
+--- a/ai_logging.links.task.yml
++++ b/ai_logging.links.task.yml
+@@ -18,2 +18,2 @@
+-  route_name: view.ai_logs.page_1
+-  base_route: view.ai_logs.page_1
++  route_name: entity.ai_log.collection
++  base_route: entity.ai_log.collection
+@@ -25 +25 @@
+-  base_route: view.ai_logs.page_1
++  base_route: entity.ai_log.collection
+diff --git a/ai_logging.links.action.yml b/ai_logging.links.action.yml
+--- a/ai_logging.links.action.yml
++++ b/ai_logging.links.action.yml
+@@ -33 +33 @@
+-    - view.ai_logs.page_1
++    - entity.ai_log.collection
+diff --git a/ai_logging.routing.yml b/ai_logging.routing.yml
+--- a/ai_logging.routing.yml
++++ b/ai_logging.routing.yml
+@@ -29,6 +29,8 @@ entity.ai_log.collection:
+     view_id: 'ai_logs'
+     display_id: 'page_1'
+   requirements:
+     _permission: 'view ai log'
++  options:
++    _view_display_plugin_class: '\Drupal\views\Plugin\views\display\Page'

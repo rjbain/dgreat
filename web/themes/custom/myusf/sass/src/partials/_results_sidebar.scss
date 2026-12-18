@@ -1,0 +1,36 @@
+// Results page (/results): right-hand column that holds the AI chat widget.
+// The layout classes are added in templates/page/page.html.twig.
+
+.results-sidebar-layout > #content {
+	min-width: 0;
+}
+
+.results-sidebar-layout > .results-sidebar-layout__sidebar {
+	flex: 0 0 21rem;
+	max-width: 21rem;
+	width: 21rem;
+}
+
+#sidebar_second.results-sidebar-layout__sidebar .custom-block2 {
+	max-width: none;
+}
+
+@media (max-width: 767px) {
+	.results-sidebar-layout > .results-sidebar-layout__sidebar {
+		flex: 0 0 100%;
+		max-width: none;
+	}
+}
+
+// The chat widget draws its own frame; drop the sidebar block border.
+.sidebar .block.block-myusf-site-chat {
+	border: 0;
+}
+
+// Hide the Apply button on the /results search form; pressing Enter in the
+// search field still submits it. Targeted through the form because the
+// button's own id (edit-submit-sitewide-search--2) carries a counter that
+// Drupal can change.
+#views-exposed-form-sitewide-search-page-1 .form-submit {
+	display: none;
+}
