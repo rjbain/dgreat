@@ -1,0 +1,19 @@
+myusf_search_logging.logs:
+  path: '/admin/reports/solr-search-logs'
+  defaults:
+    _form: '\Drupal\myusf_search_logging\Form\SearchLogsForm'
+    _title: 'Solr search logs'
+  requirements:
+    _permission: 'view solr search logs'
+  options:
+    _admin_route: true
+    no_cache: true
+myusf_search_logging.settings:
+  path: '/admin/config/search/solr-search-logging'
+  defaults:
+    _form: '\Drupal\myusf_search_logging\Form\SearchLoggingSettingsForm'
+    _title: 'Solr search logging settings'
+  requirements:
+    _permission: 'administer solr search logging'
+  options:
+    _admin_route: true

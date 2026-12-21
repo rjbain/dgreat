@@ -1,0 +1,28 @@
+<?php
+
+/**
+ * @file
+ * Installation hooks for MyUSF Search Logging.
+ */
+
+/**
+ * Implements hook_schema().
+ */
+function myusf_search_logging_schema(): array {
+  return [
+    'myusf_search_log' => [
+      'description' => 'Sitewide Solr search queries and their displayed results.',
+      'fields' => [
+        'id' => ['type' => 'serial', 'not null' => TRUE],
+        'created' => ['type' => 'int', 'not null' => TRUE],
+        'query_text' => ['type' => 'text', 'not null' => TRUE],
+        'total_matches' => ['type' => 'int', 'not null' => TRUE, 'unsigned' => TRUE],
+        'page' => ['type' => 'int', 'not null' => TRUE, 'unsigned' => TRUE],
+        'duration_ms' => ['type' => 'float', 'not null' => TRUE],
+        'results' => ['type' => 'text', 'size' => 'big', 'not null' => TRUE],
+      ],
+      'primary key' => ['id'],
+      'indexes' => ['created' => ['created']],
+    ],
+  ];
+}

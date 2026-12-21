@@ -1,0 +1,80 @@
+<?php
+
+/**
+ * @file
+ * Captures executed sitewide search views.
+ */
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\FieldableEntityInterface;
+use Drupal\media\MediaInterface;
+use Drupal\search_api\Plugin\views\query\SearchApiQuery;
+use Drupal\views\ViewExecutable;
+
+/**
+ * Implements hook_views_post_execute().
+ */
+function myusf_search_logging_views_post_execute(ViewExecutable $view): void {
+  if ($view->id() !== 'sitewide_search' || $view->current_display !== 'page_1' || !empty($view->live_preview) || \Drupal::routeMatch()->getRouteName() !== 'view.sitewide_search.page_1' || !$view->query instanceof SearchApiQuery || $view->query->shouldAbort()) {
+    return;
+  }
+  $keywords = $view->getExposedInput()['search_api_fulltext'] ?? '';
+  if (!is_string($keywords) || trim($keywords) === '' || !\Drupal::config('myusf_search_logging.settings')->get('enabled')) {
+    return;
+  }
+
+  // Repeated searches need to execute the view for each logged request.
+  \Drupal::service('page_cache_kill_switch')->trigger();
+  $results = $view->query->getSearchApiResults();
+  if ($results?->getResultCount() === NULL) {
+    return;
+  }
+
+  try {
+    $ranked = [];
+    $page = $view->getCurrentPage() + 1;
+    $rank = ($page - 1) * $view->getItemsPerPage() + $view->pager->getOffset();
+    foreach ($view->result as $row) {
+      $item = $row->_item;
+      $entity = $row->_entity ?? NULL;
+      $title = '';
+      $url = '';
+      if ($entity instanceof EntityInterface) {
+        $title = (string) $entity->label();
+        if ($entity instanceof FieldableEntityInterface && $entity->hasField('field_display_title') && $entity->get('field_display_title')->access('view') && !$entity->get('field_display_title')->isEmpty()) {
+          $title = (string) $entity->get('field_display_title')->value;
+        }
+        try {
+          if ($entity instanceof MediaInterface && $entity->bundle() === 'document' && $entity->hasField('field_media_document') && $entity->get('field_media_document')->access('view') && ($file = $entity->get('field_media_document')->entity)) {
+            $url = \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+          }
+          elseif ($entity->hasLinkTemplate('canonical')) {
+            $url = $entity->toUrl('canonical')->toString();
+          }
+        }
+        catch (\Exception) {
+          // Keep the result ID and title when its link cannot be generated.
+        }
+      }
+      $ranked[] = [
+        'rank' => ++$rank,
+        'id' => $item->getId(),
+        'title' => $title,
+        'url' => $url,
+        'score' => $item->getScore(),
+      ];
+    }
+    \Drupal::service('myusf_search_logging.store')->record($keywords, (int) $results->getResultCount(), $page, $view->execute_time * 1000, $ranked);
+  }
+  catch (\Exception $exception) {
+    // A logging failure must never prevent users from searching the site.
+    \Drupal::logger('myusf_search_logging')->error('Could not record a search: @message', ['@message' => $exception->getMessage()]);
+  }
+}
+
+/**
+ * Implements hook_cron().
+ */
+function myusf_search_logging_cron(): void {
+  \Drupal::service('myusf_search_logging.store')->prune();
+}
