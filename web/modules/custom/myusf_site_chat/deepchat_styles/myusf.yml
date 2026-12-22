@@ -1,0 +1,144 @@
+name: MyUSF
+# CSS values are defined in the MyUSF theme's sass/src/chat-widget.scss.
+parameters:
+  introPanelStyle:
+    top: "var(--chat-intro-top)"
+    marginTop: "var(--chat-intro-margin-top)"
+    justifyContent: "var(--chat-intro-justify-content)"
+    position: "var(--chat-intro-position)"
+  names:
+    default:
+      style:
+        display: "var(--chat-name-display)"
+  textInput:
+    styles:
+      container:
+        width: "var(--chat-input-container-width)"
+        marginBottom: "var(--chat-input-container-margin-bottom)"
+        borderRadius: "var(--chat-input-container-border-radius)"
+        boxShadow: "var(--chat-input-container-box-shadow)"
+        height: "var(--chat-input-container-height)"
+        marginRight: "var(--chat-input-container-margin-right)"
+        marginTop: "var(--chat-input-container-margin-top)"
+        border: "var(--chat-input-container-border)"
+      text:
+        padding: "var(--chat-input-text-padding)"
+        fontSize: "var(--chat-input-text-font-size)"
+        lineHeight: "var(--chat-input-text-line-height)"
+      focus:
+        border: "var(--chat-input-focus-border)"
+    placeholder:
+      text: "Ask me anything"
+  messageStyles:
+    default:
+      shared:
+        bubble:
+          maxWidth: "var(--chat-message-bubble-max-width)"
+          backgroundColor: "var(--chat-message-bubble-background-color)"
+          marginTop: "var(--chat-message-bubble-margin-top)"
+          marginBottom: "var(--chat-message-bubble-margin-bottom)"
+          fontSize: "var(--chat-message-bubble-font-size)"
+          lineHeight: "var(--chat-message-bubble-line-height)"
+          marginLeft: "var(--chat-message-bubble-margin-left)"
+          paddingLeft: "var(--chat-message-bubble-padding-left)"
+          paddingTop: "var(--chat-message-bubble-padding-top)"
+        innerContainer:
+          marginLeft: "var(--chat-message-inner-container-margin-left)"
+          marginRight: "var(--chat-message-inner-container-margin-right)"
+      user:
+        outerContainer:
+          backgroundColor: "var(--chat-message-user-outer-container-background-color)"
+          borderRadius: "var(--chat-message-user-outer-container-border-radius)"
+          position: "var(--chat-message-user-outer-container-position)"
+          marginLeft: "var(--chat-message-user-outer-container-margin-left)"
+          width: "var(--chat-message-user-outer-container-width)"
+          marginBottom: "var(--chat-message-user-outer-container-margin-bottom)"
+          marginRight: "var(--chat-message-user-outer-container-margin-right)"
+        bubble:
+          marginLeft: "var(--chat-message-user-bubble-margin-left)"
+          color: "var(--chat-message-user-bubble-color)"
+          fontSize: "var(--chat-message-user-bubble-font-size)"
+          lineHeight: "var(--chat-message-user-bubble-line-height)"
+          fontWeight: "var(--chat-message-user-bubble-font-weight)"
+          padding: "var(--chat-message-user-bubble-padding)"
+      ai:
+        outerContainer:
+          position: "var(--chat-message-ai-outer-container-position)"
+          marginRight: "var(--chat-message-ai-outer-container-margin-right)"
+          width: "var(--chat-message-ai-outer-container-width)"
+          marginBottom: "var(--chat-message-ai-outer-container-margin-bottom)"
+        innerContainer:
+          width: "var(--chat-message-ai-inner-container-width)"
+          marginLeft: "var(--chat-message-ai-inner-container-margin-left)"
+        bubble:
+          fontSize: "var(--chat-message-ai-bubble-font-size)"
+          lineHeight: "var(--chat-message-ai-bubble-line-height)"
+          fontWeight: "var(--chat-message-ai-bubble-font-weight)"
+          flexBasis: "var(--chat-message-ai-bubble-flex-basis)"
+          marginTop: "var(--chat-message-ai-bubble-margin-top)"
+          color: "var(--chat-message-ai-bubble-color)"
+    loading:
+      message:
+        styles:
+          outerContainer:
+            marginLeft: "var(--chat-message-loading-message-outer-container-margin-left)"
+          innerContainer:
+            flexWrap: "var(--chat-message-loading-message-inner-container-flex-wrap)"
+            marginLeft: "var(--chat-message-loading-message-inner-container-margin-left)"
+          bubble:
+            flexBasis: "var(--chat-message-loading-message-bubble-flex-basis)"
+            marginLeft: "var(--chat-message-loading-message-bubble-margin-left)"
+            maxWidth: "var(--chat-message-loading-message-bubble-max-width)"
+            marginTop: "var(--chat-message-loading-message-bubble-margin-top)"
+            marginBottom: "var(--chat-message-loading-message-bubble-margin-bottom)"
+            paddingTop: "var(--chat-message-loading-message-bubble-padding-top)"
+  avatars:
+    default:
+      styles:
+        container:
+          display: "var(--chat-avatar-container-display)"
+    ai:
+      styles:
+        container:
+          display: "var(--chat-avatar-ai-container-display)"
+          marginTop: "var(--chat-avatar-ai-container-margin-top)"
+
+  submitButtonStyles:
+    submit:
+      container:
+        default:
+          bottom: "var(--chat-button-submit-container-bottom)"
+          right: "var(--chat-button-submit-container-right)"
+          height: "var(--chat-button-submit-container-height)"
+          margin: "var(--chat-button-submit-container-margin)"
+        hover:
+          backgroundColor: "var(--chat-button-submit-container-hover-background-color)"
+      svg:
+        content: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11.25 10H6.25" stroke="var(--chat-submit-icon-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.7881 17.2875C3.74416 17.4075 3.73807 17.5381 3.77065 17.6617C3.80323 17.7853 3.87292 17.8959 3.97032 17.9787C4.06772 18.0614 4.18815 18.1123 4.31537 18.1245C4.4426 18.1367 4.57051 18.1096 4.68185 18.0469L17.8069 10.5398C17.9045 10.4858 17.986 10.4066 18.0427 10.3104C18.0994 10.2142 18.1293 10.1046 18.1293 9.99297C18.1293 9.88133 18.0994 9.77172 18.0427 9.67555C17.986 9.57937 17.9045 9.50014 17.8069 9.4461L4.68185 1.95781C4.57084 1.89573 4.44353 1.86899 4.31693 1.88117C4.19032 1.89335 4.07044 1.94386 3.9733 2.02597C3.87616 2.10808 3.80639 2.21788 3.7733 2.34069C3.7402 2.4635 3.74537 2.59348 3.7881 2.71328L6.24982 10L3.7881 17.2875Z" stroke="var(--chat-submit-icon-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    loading:
+      container:
+        default:
+          backgroundColor: ""
+          bottom: "var(--chat-button-loading-container-bottom)"
+          width: "var(--chat-button-loading-container-width)"
+      svg:
+        styles:
+          default:
+            filter: "var(--chat-button-loading-svg-filter)"
+    stop:
+      container:
+        default:
+          backgroundColor: ""
+        hover:
+          backgroundColor: "var(--chat-button-stop-container-hover-background-color)"
+      svg:
+        content: |
+          <?xml version="1.0" encoding="utf-8"?>
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect width="24" height="24" rx="4" ry="4" />
+          </svg>
+        styles:
+          default:
+            width: "var(--chat-button-stop-svg-width)"
+            marginTop: "var(--chat-button-stop-svg-margin-top)"
+            filter: "var(--chat-button-stop-svg-filter)"

@@ -7,9 +7,13 @@ const terser = require('gulp-terser');
 // Paths
 const paths = {
   styles: {
-    src: 'sass/src/*.scss',
+    src: ['sass/src/*.scss', '!sass/src/chat-widget.scss'],
     dest: 'css',
     output: 'site.css'
+  },
+  chatStyles: {
+    src: 'sass/src/chat-widget.scss',
+    dest: 'css'
   },
   scripts: {
     src: 'scripts/src/*.js',
@@ -23,13 +27,23 @@ const paths = {
 };
 
 // Compile SCSS
-function compileSass() {
+function compileSiteSass() {
   return src(paths.styles.src)
     .pipe(sass().on('error', sass.logError))
     .pipe(concat(paths.styles.output))
     .pipe(cleanCSS())
     .pipe(dest(paths.styles.dest));
 }
+
+// Deep Chat's stylesheet must stay separate from the global site CSS.
+function compileChatSass() {
+  return src(paths.chatStyles.src)
+    .pipe(sass())
+    .pipe(cleanCSS())
+    .pipe(dest(paths.chatStyles.dest));
+}
+
+const compileSass = parallel(compileSiteSass, compileChatSass);
 
 // Combine & Minify JS
 function compileJS() {
@@ -47,7 +61,7 @@ function optimizeImages() {
 
 // Watch Task
 function watchFiles() {
-  watch(paths.styles.src, compileSass);
+  watch('sass/src/**/*.scss', compileSass);
   watch(paths.scripts.src, compileJS);
   watch(paths.images.src, optimizeImages);
 }

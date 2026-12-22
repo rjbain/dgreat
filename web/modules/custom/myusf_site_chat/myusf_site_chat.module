@@ -6,3 +6,15 @@
 function myusf_site_chat_theme(): array {
   return ['myusf_site_chat_widget' => ['variables' => ['deepchat_settings' => []]]];
 }
+
+/**
+ * Implements hook_preprocess_HOOK() for myusf_site_chat_widget.
+ */
+function myusf_site_chat_preprocess_myusf_site_chat_widget(array &$variables): void {
+  // Deep Chat applies auxiliaryStyle inside its Shadow DOM.
+  $theme_path = \Drupal::service('extension.list.theme')->getPath('myusf');
+  $stylesheet = file_get_contents(DRUPAL_ROOT . '/' . $theme_path . '/css/chat-widget.css');
+  if ($stylesheet !== FALSE) {
+    $variables['deepchat_settings']['auxiliaryStyle'] = ($variables['deepchat_settings']['auxiliaryStyle'] ?? '') . "\n" . $stylesheet;
+  }
+}

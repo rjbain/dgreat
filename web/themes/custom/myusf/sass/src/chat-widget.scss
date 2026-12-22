@@ -1,0 +1,170 @@
+// Deep Chat styles are compiled separately and loaded inside its Shadow DOM.
+// Custom properties supply the values used by the component’s styling API.
+:host {
+  --chat-width: 100%;
+  --chat-height: 600px;
+  --chat-submit-icon-color: #808793;
+
+  --chat-intro-top: 0;
+  --chat-intro-margin-top: 24px;
+  --chat-intro-justify-content: flex-start;
+  --chat-intro-position: static;
+
+  --chat-name-display: none;
+
+  --chat-input-container-width: 100%;
+  --chat-input-container-margin-bottom: 4px;
+  --chat-input-container-border-radius: 8px;
+  --chat-input-container-box-shadow: none;
+  --chat-input-container-height: 104px;
+  --chat-input-container-margin-right: 16px;
+  --chat-input-container-margin-top: 26px;
+  --chat-input-container-border: 1px solid #D8DADE;
+  --chat-input-text-padding: 16px 60px 16px 18px;
+  --chat-input-text-font-size: 16px;
+  --chat-input-text-line-height: 20px;
+  --chat-input-focus-border: 1px solid #0550E6;
+
+  --chat-message-bubble-max-width: 100%;
+  --chat-message-bubble-background-color: transparent;
+  --chat-message-bubble-margin-top: 10px;
+  --chat-message-bubble-margin-bottom: 10px;
+  --chat-message-bubble-font-size: 16px;
+  --chat-message-bubble-line-height: 1.5em;
+  --chat-message-bubble-margin-left: 0;
+  --chat-message-bubble-padding-left: 0;
+  --chat-message-bubble-padding-top: 0;
+  --chat-message-inner-container-margin-left: 12px;
+  --chat-message-inner-container-margin-right: 12px;
+  --chat-message-user-outer-container-background-color: #D9F0E3;
+  --chat-message-user-outer-container-border-radius: 10px;
+  --chat-message-user-outer-container-position: relative;
+  --chat-message-user-outer-container-margin-left: auto;
+  --chat-message-user-outer-container-width: 90%;
+  --chat-message-user-outer-container-margin-bottom: 16px;
+  --chat-message-user-outer-container-margin-right: 8px;
+  --chat-message-user-bubble-margin-left: 0px;
+  --chat-message-user-bubble-color: #1C2024;
+  --chat-message-user-bubble-font-size: 16px;
+  --chat-message-user-bubble-line-height: 26px;
+  --chat-message-user-bubble-font-weight: 400;
+  --chat-message-user-bubble-padding: 0px;
+  --chat-message-ai-outer-container-position: relative;
+  --chat-message-ai-outer-container-margin-right: auto;
+  --chat-message-ai-outer-container-width: 95%;
+  --chat-message-ai-outer-container-margin-bottom: 16px;
+  --chat-message-ai-inner-container-width: auto;
+  --chat-message-ai-inner-container-margin-left: 0;
+  --chat-message-ai-bubble-font-size: 16px;
+  --chat-message-ai-bubble-line-height: 26px;
+  --chat-message-ai-bubble-font-weight: 400;
+  --chat-message-ai-bubble-flex-basis: 100%;
+  --chat-message-ai-bubble-margin-top: 0;
+  --chat-message-ai-bubble-color: #4B4F58;
+  --chat-message-loading-message-outer-container-margin-left: 0;
+  --chat-message-loading-message-inner-container-flex-wrap: wrap;
+  --chat-message-loading-message-inner-container-margin-left: 8px;
+  --chat-message-loading-message-bubble-flex-basis: 100%;
+  --chat-message-loading-message-bubble-margin-left: 10px;
+  --chat-message-loading-message-bubble-max-width: fit-content;
+  --chat-message-loading-message-bubble-margin-top: auto;
+  --chat-message-loading-message-bubble-margin-bottom: auto;
+  --chat-message-loading-message-bubble-padding-top: 8px;
+
+  --chat-avatar-container-display: none;
+  --chat-avatar-ai-container-display: block;
+  --chat-avatar-ai-container-margin-top: 0;
+
+  --chat-button-submit-container-bottom: 16px;
+  --chat-button-submit-container-right: 32px;
+  --chat-button-submit-container-height: fit-content;
+  --chat-button-submit-container-margin: 0px;
+  --chat-button-submit-container-hover-background-color: transparent;
+  --chat-button-loading-container-bottom: 32px;
+  --chat-button-loading-container-width: 36px;
+  --chat-button-loading-svg-filter: brightness(0) saturate(100%) invert(72%) sepia(0%) saturate(3044%) hue-rotate(322deg) brightness(100%) contrast(96%);
+  --chat-button-stop-container-hover-background-color: #dadada52;
+  --chat-button-stop-svg-width: 0.95em;
+  --chat-button-stop-svg-margin-top: 0.32em;
+  --chat-button-stop-svg-filter: brightness(0) saturate(100%) invert(72%) sepia(0%) saturate(3044%) hue-rotate(322deg) brightness(100%) contrast(96%);
+
+  // Override the dimensions supplied by the Drupal block.
+  width: var(--chat-width) !important;
+  height: var(--chat-height) !important;
+}
+
+.chat-header {
+  display: flex;
+  color: var(--gin-color-primary, #0550e6);
+  font-weight: 600;
+  font-size: 34px;
+  gap: 10px;
+  overflow: hidden;
+}
+.chat-header--title {
+  background: linear-gradient(71.82deg, #0550E6 12.55%, #8FB4FF 85.42%);
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+.chat-header--title-emoji {
+  color: initial;
+  font-size: 34px;
+  display: inline;
+}
+.chat-header .chat-header--subtitle {
+  font-weight: 400;
+  color: #4B4F58;
+  font-size: 16px;
+}
+.chat-header--icon {
+  background-image: url(/modules/contrib/ai/modules/ai_chatbot/assets/ai-icon-gradient.svg);
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+[contenteditable][textcolor]:empty:before {
+  white-space: nowrap;
+  display: block;
+  overflow: hidden;
+}
+#chat-view:not(:has(.message-bubble)) {
+  display: block;
+}
+
+#messages {
+  margin-right: 8px;
+}
+#messages .message-bubble a {
+  color: #00543c !important;
+}
+#messages .outer-message-container:first-child {
+  margin-top: 40px;
+}
+
+.outer-message-container:has(.loading-wrapper) .avatar-container,
+.outer-message-container:has(.deep-chat-temporary-message) .avatar-container {
+  background-image: url(/modules/contrib/ai/modules/ai_chatbot/assets/loading.svg);
+  background-repeat: no-repeat;
+  height: fit-content;
+  min-width: 26px;
+  min-height: 26px;
+  background-size: 26px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.outer-message-container:has(.loading-wrapper) .avatar-container img,
+.outer-message-container:has(.deep-chat-temporary-message) .avatar-container img {
+  padding: 0;
+  height: 12px;
+  width: 12px;
+}
+
+.input-button-container.outer-button-container {
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+}

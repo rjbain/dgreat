@@ -14,7 +14,7 @@ final class SiteChatController extends ControllerBase {
       'width' => '100%',
       'height' => '600px',
       'placement' => 'content',
-      'style_file' => 'module:ai_chatbot:toolbar.yml',
+      'style_file' => 'module:myusf_site_chat:myusf.yml',
       'stream' => FALSE,
     ]);
     $chat = $block->build();
