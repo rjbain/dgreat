@@ -16,6 +16,7 @@ use Drupal\Component\Utility\Html;
 use Drupal\search_api\Entity\Index;
 use Drupal\Core\Site\Settings;
 use Drupal\myusf_site_chat\Usage\RequestUsage;
+use Drupal\myusf_site_chat\ModerationLog;
 
 #[ChatProcessor(
   id: 'myusf_site_chat',
@@ -53,6 +54,7 @@ final class SiteChat extends ChatProcessorBase {
       return $this->reply('The hourly chat limit has been reached. Please try again later.');
     }
     $flood->register('myusf_site_chat', 3600);
+    $this->setThreadId($this->getThreadId() ?: \Drupal::service('uuid')->generate());
     // Only user history is accepted, as context for follow-up questions.
     $history = array_map(fn($m) => mb_substr($m->getText(), 0, 2000), array_slice($messages, -4, -1));
 
@@ -66,17 +68,20 @@ final class SiteChat extends ChatProcessorBase {
       if (!self::isModerationException($exception)) {
         throw $exception;
       }
+      ModerationLog::record($question, $this->getThreadId(), 'Flagged');
     }
 
     // An ambiguous question can also pass moderation but retrieve unrelated
     // pages. Retry once with university context and normal moderation checks.
+    $contextual_question = 'MyUSF university information question: ' . $question;
     try {
-      return $this->processQuestion('MyUSF university information question: ' . $question, $history);
+      return $this->processQuestion($contextual_question, $history);
     }
     catch (\Exception $exception) {
       if (!self::isModerationException($exception)) {
         throw $exception;
       }
+      ModerationLog::record($contextual_question, $this->getThreadId(), 'Flagged');
       return $this->reply('I could not process that question. Please try rephrasing it with more specific university-related terminology.');
     }
   }
@@ -115,6 +120,7 @@ final class SiteChat extends ChatProcessorBase {
       $sources[$id] = ['id' => $id, 'title' => $entity->label(), 'text' => mb_substr($text, 0, 10000), 'url' => $entity->toUrl()->toString()];
     }
     if (!$sources) {
+      ModerationLog::record($question, $this->getThreadId(), 'Passed');
       return $this->reply(self::UNKNOWN);
     }
     $input = new ChatInput([new ChatMessage('user', json_encode(['previous_questions' => $history, 'question' => $question, 'sources' => array_values($sources)], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR))]);
@@ -125,9 +131,8 @@ final class SiteChat extends ChatProcessorBase {
     ]);
     $provider = \Drupal::service('ai.provider')->createInstance('openai');
     $provider->setConfiguration(['temperature' => 0, 'max_tokens' => 700]);
-    // DeepChat preserves thread_id for follow-up requests. Generate one for a
-    // new conversation so AI Logging can group this request with later turns.
-    $thread_id = $this->getThreadId() ?: \Drupal::service('uuid')->generate();
+    // Use the same thread for the original question, retry, and follow-ups.
+    $thread_id = $this->getThreadId();
     $response = $provider->chat($input, 'gpt-4o-mini', ['myusf_site_chat', 'myusf_site_chat_thread_' . $thread_id]);
     if ($this->usage) {
       $reported = $response->getTokenUsage();

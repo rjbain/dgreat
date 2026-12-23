@@ -1,0 +1,43 @@
+<?php
+
+/**
+ * Implements hook_install().
+ */
+function myusf_site_chat_install(): void {
+  myusf_site_chat_install_log_username_storage();
+  myusf_site_chat_install_log_moderation_storage();
+}
+
+/**
+ * Adds moderation outcome storage to existing AI logs.
+ */
+function myusf_site_chat_update_11002(): void {
+  myusf_site_chat_install_log_moderation_storage();
+}
+
+/**
+ * Installs moderation storage when AI Logging is already enabled.
+ */
+function myusf_site_chat_install_log_moderation_storage(): void {
+  $updates = \Drupal::entityDefinitionUpdateManager();
+  if (\Drupal::entityTypeManager()->hasDefinition('ai_log') && !$updates->getFieldStorageDefinition('myusf_moderation', 'ai_log')) {
+    $updates->installFieldStorageDefinition('myusf_moderation', 'ai_log', 'myusf_site_chat', myusf_site_chat_moderation_field_definition());
+  }
+}
+
+/**
+ * Adds username storage to existing AI log entities.
+ */
+function myusf_site_chat_update_11001(): void {
+  myusf_site_chat_install_log_username_storage();
+}
+
+/**
+ * Installs the username field when AI Logging is already enabled.
+ */
+function myusf_site_chat_install_log_username_storage(): void {
+  $updates = \Drupal::entityDefinitionUpdateManager();
+  if (\Drupal::entityTypeManager()->hasDefinition('ai_log') && !$updates->getFieldStorageDefinition('myusf_username', 'ai_log')) {
+    $updates->installFieldStorageDefinition('myusf_username', 'ai_log', 'myusf_site_chat', myusf_site_chat_username_field_definition());
+  }
+}

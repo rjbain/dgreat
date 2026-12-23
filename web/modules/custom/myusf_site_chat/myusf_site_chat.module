@@ -1,5 +1,71 @@
 <?php
 
+use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Field\BaseFieldDefinition;
+
+/**
+ * Implements hook_entity_base_field_info().
+ */
+function myusf_site_chat_entity_base_field_info(EntityTypeInterface $entity_type): array {
+  if ($entity_type->id() === 'ai_log') {
+    return [
+      'myusf_username' => myusf_site_chat_username_field_definition(),
+      'myusf_moderation' => myusf_site_chat_moderation_field_definition(),
+    ];
+  }
+  return [];
+}
+
+/**
+ * Defines the recorded moderation outcome for an AI log.
+ */
+function myusf_site_chat_moderation_field_definition(): BaseFieldDefinition {
+  return BaseFieldDefinition::create('string')
+    ->setLabel(t('Moderation'))
+    ->setDescription(t('Whether this chatbot attempt passed or was flagged by moderation.'))
+    ->setSetting('max_length', 16)
+    ->setReadOnly(TRUE)
+    ->setDisplayOptions('view', ['label' => 'above', 'type' => 'string', 'weight' => 18]);
+}
+
+/**
+ * Implements hook_ai_log_presave().
+ */
+function myusf_site_chat_ai_log_presave(EntityInterface $entity): void {
+  if (!$entity->isNew() || !$entity->hasField('myusf_moderation') || !$entity->get('myusf_moderation')->isEmpty()) {
+    return;
+  }
+  $tags = array_column($entity->get('tags')->getValue(), 'value');
+  // OpenAI checks the prompt before a successful chat call is logged.
+  if ($entity->get('provider')->value === 'openai' && $entity->get('operation_type')->value === 'chat'
+    && in_array('myusf_site_chat', $tags, TRUE) && !in_array('skip_moderation', $tags, TRUE)
+    && \Drupal::config('ai_provider_openai.settings')->get('moderation')) {
+    $entity->set('myusf_moderation', 'Passed');
+  }
+}
+
+/**
+ * Defines the username recorded when an AI log is created.
+ */
+function myusf_site_chat_username_field_definition(): BaseFieldDefinition {
+  return BaseFieldDefinition::create('string')
+    ->setLabel(t('Username'))
+    ->setDescription(t('The Drupal account username at the time of the AI request.'))
+    ->setSetting('max_length', 255)
+    ->setDefaultValueCallback('myusf_site_chat_log_username')
+    ->setReadOnly(TRUE)
+    ->setDisplayOptions('view', ['label' => 'above', 'type' => 'string', 'weight' => 19]);
+}
+
+/**
+ * Returns the authenticated account name for a new AI log.
+ */
+function myusf_site_chat_log_username(): array {
+  $account = \Drupal::currentUser();
+  return $account->isAuthenticated() ? [['value' => $account->getAccountName()]] : [];
+}
+
 /**
  * Implements hook_theme().
  */

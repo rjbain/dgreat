@@ -72,6 +72,7 @@ final class SiteChatTest extends TestCase {
     \Drupal::setContainer($container);
     try {
       $processor = new SiteChat([], 'myusf_site_chat', []);
+      $processor->setThreadId('test-thread');
       $processor->setInput(new ChatInput([new ChatMessage('user', 'How can I drop a minor?')]));
       $output = $processor->doExecute();
       self::assertSame($expected, $output->getNormalized()->getText());
