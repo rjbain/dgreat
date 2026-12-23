@@ -4,6 +4,7 @@ namespace Drupal\myusf_site_chat\Plugin\ChatProcessor;
 
 use Drupal\ai\Attribute\ChatProcessor;
 use Drupal\ai\Base\ChatProcessorBase;
+use Drupal\ai\Exception\AiUnsafePromptException;
 use Drupal\ai\OperationType\Chat\ChatInput;
 use Drupal\ai\OperationType\Chat\ChatMessage;
 use Drupal\ai\OperationType\Chat\ChatOutput;
@@ -42,6 +43,21 @@ final class SiteChat extends ChatProcessorBase {
   public function doExecute(): ChatOutput {
     $this->sourcesMarkup = '';
     $this->usage = Settings::get('myusf_site_chat_show_usage', getenv('LANDO_APP_NAME') === 'dgreataisolr') ? new RequestUsage() : NULL;
+    try {
+      return $this->processQuestion();
+    }
+    catch (\Exception $exception) {
+      // Solr wraps embedding errors, while chat moderation can throw directly.
+      for ($cause = $exception; $cause !== NULL; $cause = $cause->getPrevious()) {
+        if ($cause instanceof AiUnsafePromptException) {
+          return $this->reply('I could not process that question. Please try rephrasing it using more specific academic or campus terminology.');
+        }
+      }
+      throw $exception;
+    }
+  }
+
+  private function processQuestion(): ChatOutput {
     $messages = array_values(array_filter($this->input->getMessages(), fn($m) => $m->getRole() === 'user'));
     $question = mb_substr(trim(($messages ? $messages[array_key_last($messages)]->getText() : '')), 0, 2000);
     if ($question === '') {
